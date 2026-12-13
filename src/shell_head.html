@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>AI-Wars</title>
+<meta name="claude:search" content="AI-Wars ist ein Koop-Prügelspiel (Beat 'em up) im Browser für 1 bis 4 Spieler an einem Gerät: Programmierer-Helden (Backend, Frontend, DevOps, Data Science, QA, Security) kämpfen eine Woche lang um ihre Jobs gegen KIs wie Chatbots, Recruiting-Algorithmen, Deepfakes, ihre persönlichen KI-Erzfeinde und den Endboss EDUALC. Mit Greifen und Werfen, Spezialangriffen, Fusion, Verzweiflungsmodi, Modi Story, Versus, Überstunden, Bewerbungsrunde (Turnier), Abteilung gegen KI, Training und Replay. Steuerung per Tastatur, Gamepad oder Touch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#0d0c14;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#game{position:absolute;display:block;border-radius:6px;box-shadow:0 0 0 2px #2a2633,0 20px 60px rgba(0,0,0,.6)}
+#touch{position:fixed;inset:0;touch-action:none;z-index:2}
+#boss{position:fixed;inset:0;z-index:10;display:none;background:#1e1f22;color:#d6d6d6;font:13px/1.5 ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;overflow:hidden;cursor:text}
+#boss .bar{height:28px;background:#2b2d31;display:flex;align-items:center;gap:7px;padding:0 10px;font:12px system-ui,sans-serif;color:#9a9a9a}
+#boss .bar i{width:12px;height:12px;border-radius:50%;display:inline-block}
+#boss pre{margin:0;padding:8px 12px;white-space:pre-wrap;word-break:break-all;position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 28px);overflow:hidden}
+.g{color:#7ec16e}.y{color:#e5c07b}.r{color:#e06c75}.c{color:#56b6c2}.b{color:#61afef}.m{color:#c678dd}.d{color:#7f848e}.pass{background:#7ec16e;color:#1e1f22;font-weight:700}
+.cur{display:inline-block;width:8px;height:15px;background:#d6d6d6;vertical-align:text-bottom;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="AI-Wars Spielfeld"></canvas>
+<canvas id="touch" aria-hidden="true"></canvas>
+<div id="boss" aria-hidden="true"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:8px">dev@buildbox: ~/work/payment-service — zsh — 132×40</span></div><pre id="bossTxt"></pre></div>
+<script>
+(function(){
+'use strict';
