@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Wars Konzept</title>
+<meta name="claude:search" content="Spielkonzept zu AI-Wars, einem Koop-Beat-'em-up für 1 bis 4 Spieler, in dem Programmierer um ihre Jobs gegen KIs kämpfen: Story in fünf Akten (Montag bis Freitag), sechs Helden mit fünf Spezialangriffen und Verzweiflungsmodus, elf KI-Gegnertypen, sechs Erzfeinde, Bosse bis zum Endboss EDUALC, Fusion, Greifen und Werfen, Rolle, Breakfall, Wiederbeleben, Spielmodi Versus, Überstunden, Bewerbungsrunde, Abteilung gegen KI, Training, Replay und Demo, Items und Steuerung für Tastatur, Gamepad und Touch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: frech, laut, Comic-Heft aus dem Großraumbüro
+   IDEA: ein Spiele-Poster und Charakterbogen wie aus einem Comic-Magazin
+   PICTURE: die Helden gegen die Bürokratie, live im Canvas gezeichnet, groß im ersten Screen
+   COLOUR and TYPE: Post-it-Gelb, Tinte, Tomatenrot für Gegner, Kobalt für Helden · Bangers + Rubik
+   LAYOUT: Titel und Lineup als Band, darunter Kartenraster, Tabellen, Stage-Streifen */
+:root{color-scheme:light;--bg:#ffd84d;--ink:#17151f;--paper:#fffdf4;--red:#ff4655;--blue:#2f6bff;--mute:#4b4658}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:14px}
+h3{font-size:26px}
+p{margin:.4em 0 .8em;max-width:70ch}
+a{color:var(--ink)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--ink);color:#fff;padding-bottom:0}
+.hero h1{font-size:clamp(64px,13vw,150px);color:var(--bg);text-shadow:6px 6px 0 var(--red)}
+.hero .lead{font-size:clamp(17px,2vw,20px);max-width:60ch;color:#f1eee4}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;background:var(--red);color:#fff;font:400 26px Bangers,Impact,sans-serif;letter-spacing:1px;text-decoration:none;border:3px solid #fff;border-radius:10px;box-shadow:5px 5px 0 var(--bg);margin:10px 0 6px}
+.cta:focus-visible{outline:3px solid var(--bg);outline-offset:3px}
+.fig{position:relative;height:clamp(220px,34vw,380px);margin-top:18px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);background:var(--paper);border-bottom:4px solid var(--ink);overflow-x:auto;white-space:nowrap}
+nav a{flex:none;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;background:#fff}
+nav a:hover,nav a:focus-visible{background:var(--ink);color:#fff}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);padding:16px;display:flex;flex-direction:column}
+.card canvas{width:100%;height:190px;display:block;background:#efe8d4;border:2px solid var(--ink);border-radius:10px;margin-bottom:12px}
+.card.villain canvas{background:#ffd9d4}
+.job{font-weight:700;color:var(--blue);font-size:15px}
+.villain .job{color:#c8102e}
+.quote{font-style:italic;color:var(--mute);font-size:15px}
+.stats{display:grid;grid-template-columns:5.5em 1fr;gap:4px 10px;font-size:13px;margin:6px 0 10px;align-items:center}
+.stats i{display:block;height:9px;background:var(--ink);border-radius:4px}
+.stats i b{display:block;height:100%;background:var(--blue);border-radius:4px}
+ul.sp{list-style:none;padding:0;margin:0;font-size:14px}
+ul.sp li{display:flex;gap:8px;padding:5px 0;border-top:1.5px dashed #c9c0a6}
+kbd{font:700 12px Rubik,sans-serif;background:var(--ink);color:#fff;border-radius:5px;padding:2px 6px;white-space:nowrap}
+.sp b{flex:none}
+.alt{background:var(--paper);border-block:4px solid var(--ink)}
+table{border-collapse:collapse;width:100%;background:#fff;border:3px solid var(--ink)}
+th,td{padding:10px 12px;border-bottom:1.5px solid #ddd3b8;text-align:left;vertical-align:top;font-size:15px}
+th{background:var(--ink);color:#fff;font-weight:600}
+.stages{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.stage canvas{height:auto;aspect-ratio:16/9}
+.acts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));counter-reset:a}
+.act{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:14px}
+.act h3{color:var(--red)}
+.pads{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.note{font-size:13px;color:var(--mute)}
+footer{background:var(--ink);color:#d9d4c6;font-size:14px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.cta{box-shadow:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <h1>AI-Wars</h1>
+  <p class="lead">Ein Koop-Prügelspiel für 1 bis 4 Spieler an einem Gerät. Die Firma will jeden Job durch eine KI ersetzen. Sechs Programmierer kämpfen eine Woche lang um ihre Stellen: gegen Chatbots, Recruiting-Algorithmen, ihre eigenen KI-Erzfeinde und am Ende gegen EDUALC. Dazu Versus, Überstunden, Turnier, Armeeschlacht, Training und Replays.</p>
+  <a class="cta" href="https://claude.ai/artifact/56qCcU6yneDxbvgfNWGikU">Jetzt spielen</a>
+  <div class="fig"><canvas id="lineup" aria-label="Die sechs Helden stehen den KI-Gegnern und EDUALC gegenüber"></canvas></div>
+ </div>
+</header>
+<nav class="scroll" aria-label="Abschnitte">
+ <a href="#story">Story</a><a href="#mechanik">Spielmechanik</a><a href="#helden">Helden</a><a href="#fusion">Fusion</a><a href="#gegner">KI-Gegner</a><a href="#erzfeinde">Erzfeinde</a><a href="#bosse">Bosse</a><a href="#modi">Modi</a><a href="#sprites">Spritesheets</a><a href="#stages">Stages</a><a href="#items">Items</a><a href="#steuerung">Steuerung</a><a href="#technik">Technik</a>
+</nav>
+
+<section class="band" id="story"><div class="wrap">
+ <h2>Story: Eine Woche, um den eigenen Job zu retten</h2>
+ <p>Montag, 08:59. CEO Maximilian Synergie verkündet per Rundmail: „Ab Freitag übernimmt die KI.“ Jede Stelle bekommt einen digitalen Ersatz, und der soll das Original gleich selbst rausschmeißen. Die Backend-Entwicklerin, der Frontend-Entwickler, die DevOps-Engineerin, der Data Scientist, die QA und die Security-Expertin kämpfen sich Tag für Tag durch die Firma. Unterwegs treffen sie ihre persönlichen KI-Erzfeinde, befreien gefangene Kolleginnen und Kollegen und holen sogar Synergie selbst aus dem Serverraum, als die KI auch ihn ersetzen will. Am Freitag wartet EDUALC, die KI, die alle anderen KIs trainiert hat.</p>
+ <div class="acts" id="acts"></div>
+</div></section>
+
+<section class="band alt" id="mechanik"><div class="wrap">
+ <h2>Spielmechanik: was wir vom Klassiker übernehmen</h2>
+ <p>Als Vorbild dient Little Fighter 2, ein Freeware-Prügelspiel aus Hongkong. Übernommen werden nur Genre und Grundmechanik, also keine Namen, Figuren, Grafiken oder Sounds. Alles in AI-Wars ist neu gezeichnet und neu benannt.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Mechanik im Genre</th><th>Umsetzung in AI-Wars</th></tr></thead>
+  <tbody>
+   <tr><td>Laufen in die Tiefe (2,5D)</td><td>Freie Bewegung nach links, rechts, oben und unten auf dem Bürofußboden; Figuren werden nach Tiefe sortiert.</td></tr>
+   <tr><td>Drei Grundtasten: Angriff, Sprung, Block</td><td>Angriff, Sprung und Block plus eine optionale Spezialtaste für Gamepad und Touch.</td></tr>
+   <tr><td>Rennen per Doppeltipp</td><td>Zweimal in eine Richtung tippen. Rennen + Angriff ergibt einen Rammangriff, Rennen + Sprung einen Weitsprung.</td></tr>
+   <tr><td>Combos</td><td>Drei Angriffe in Folge: zwei Schläge und ein Tritt, der Gegner umwirft. Dazu Sprungtritt aus der Luft.</td></tr>
+   <tr><td>Spezialangriffe per Tastenfolge</td><td>Block, dann Richtung, dann Angriff oder Sprung: Block → Angriff, Block ↑ Angriff, Block ↓ Angriff, Block → Sprung und Block ↑ Sprung. Kosten MP.</td></tr>
+   <tr><td>Elementare Spezialangriffe (Feuer, Eis)</td><td>Drei IT-Elemente mit Status-Effekten. Feuer („Hotfix“) setzt Gegner in Brand und zieht über Zeit HP ab. Eis („Code Freeze“) friert sie im Eisblock ein, und Feuer taut sie wieder auf. Strom („Blue Screen“) betäubt sie zuckend. Jedes Element hat eigene Partikel und Leuchteffekte.</td></tr>
+   <tr><td>Weitere Elemente</td><td>Vier zusätzliche IT-Elemente. <b>Virus</b> zieht über Zeit HP ab und springt auf Gegner in der Nähe über. <b>Memory Leak</b> ist eine lila Lache am Boden, die alle darin verlangsamt. <b>Lag</b> lässt Gegner ruckeln: Alle paar Sekunden springen sie an die Stelle von vor einer halben Sekunde zurück und hängen kurz fest. <b>Cloud-Wind</b> fegt Gegner weg, lässt sich nicht blocken und schickt feindliche Geschosse zurück.</td></tr>
+   <tr><td>Sonderkräfte ohne Element</td><td>Jeder Held hat eine Sonderkraft, die nicht über Schaden wirkt: <b>try { } catch</b> fängt fünf Sekunden lang jeden Treffer ab, <b>fork()</b> erzeugt einen Klon, der zehn Sekunden mitkämpft, <b>Breakpoint</b> lässt alle Gegner fünf Sekunden in Zeitlupe laufen, die <b>Rubber Duck</b> watschelt auf Gegner zu und verwirrt sie, <b>Social Engineering</b> holt einen Gegner für acht Sekunden ins eigene Team, und <b>SSH-Teleport</b> springt direkt hinter den nächsten Gegner.</td></tr>
+   <tr><td>Fusion zweier Figuren</td><td>Sind zwei Spieler am Stage-Ende beide unter 30 % Leben, spielen sie die nächste Stage als eine Fusionsfigur, die einer von beiden steuert. Danach sind sie wieder getrennt.</td></tr>
+   <tr><td>HP mit erholbarem Anteil, MP lädt nach</td><td>Ein Teil des Schadens (dunkelrot) heilt langsam wieder. MP lädt dauernd nach und schneller, wenn es eng wird.</td></tr>
+   <tr><td>Benommen, umfallen, aufstehen</td><td>Treffer stapeln sich; zu viele in kurzer Zeit werfen um. Nach dem Aufstehen kurz unverwundbar.</td></tr>
+   <tr><td>Gegenstände aufheben und werfen</td><td>Mechanische Tastatur als Schlagwaffe, Röhrenmonitor als Wurfgeschoss, Kaffee, Mate und Pizza zum Heilen.</td></tr>
+   <tr><td>Greifen und Werfen</td><td>Wer in einen benommenen Gegner läuft, packt ihn. Mit Angriff bis zu fünf Schläge, mit Richtung + Angriff wird er geworfen und trifft dabei seine eigenen Leute.</td></tr>
+   <tr><td>Rolle und Breakfall</td><td>Block beim Rennen oder direkt nach der Landung ergibt eine Ausweichrolle. Sprung kurz vor dem Aufprall fängt den Sturz ab (Breakfall).</td></tr>
+   <tr><td>Super Punch, Dash-Sprung</td><td>Ein Schlag auf einen benommenen Gegner wird zum Super Punch, der ihn hoch wegschleudert. Sprung aus dem Rennen gibt einen weiten Dash-Sprung mit stärkerem Sprungtritt.</td></tr>
+   <tr><td>Fünfter Spezialangriff, Angriff wiederholen</td><td>Jeder Held hat fünf Specials, der fünfte liegt auf Block ↑ Sprung. Bei einigen Specials schießt Angriff während der Animation nach (gegen MP).</td></tr>
+   <tr><td>Geschosse zurückschlagen</td><td>Ein Schlag zur richtigen Zeit schickt feindliche Geschosse zurück. Mit dem Spamfilter und einigen Helden reflektiert auch Blocken.</td></tr>
+   <tr><td>Verzweiflungsmodus</td><td>Unter 33 % Leben wechselt jeder Held in eine eigene zweite Form, etwa „Bare Metal“ (Jackett weg, schneller) oder „Zero Trust“ (ein Doppelgänger kämpft mit). MP lädt unter 33 % doppelt so schnell.</td></tr>
+   <tr><td>Fusion mitten im Kampf</td><td>Feste Paare (Full-Stack, MLOps, Red Team) verschmelzen sofort, wenn beide unter 25 % Leben sind und aufeinander zulaufen. Alle anderen Paare fusionieren am Stage-Ende.</td></tr>
+   <tr><td>Wiederbeleben</td><td>Neben einem K.O.-Mitspieler drei Sekunden Angriff halten holt ihn mit 25 % Leben zurück.</td></tr>
+   <tr><td>Befehle an Verbündete</td><td>Befreite Gefangene und Überläufer folgen Befehlen: Block Sprung Block Sprung = „komm“, viermal Block = „bleib“, Block Angriff Block Angriff = „frei kämpfen“.</td></tr>
+   <tr><td>Erzfeinde, Überläufer, Gefangene</td><td>Jeder Held hat eine KI, die seinen Job will. Sie kommt mit Nachschub, bis sie fällt, und wer sie selbst besiegt, bekommt das volle HP-Limit zurück. Manche KIs laufen nach ihrer Niederlage über, Gefangene befreit man mit Angriff.</td></tr>
+   <tr><td>Stage-Modus mit Wellen und Boss</td><td>Fünf Stages (Montag bis Freitag) mit je fünf Abschnitten und einem Boss. Nach jedem Abschnitt wächst das HP-Limit um 12 %.</td></tr>
+   <tr><td>Schwierigkeit</td><td>Junior, Senior und Principal. CRUNCH! wird nach dem ersten Durchspielen frei. Wer auf Principal oder CRUNCH! durchkommt, schaltet die zehn großen KIs als spielbare Figuren frei.</td></tr>
+   <tr><td>Spielmodi</td><td>Story, Versus, Überstunden (Survival), Bewerbungsrunde (Turnier), Abteilung gegen KI (Armeeschlacht), Training, Replay und eine Demo im Titelbild. Details unten bei <a href="#modi">Modi</a>.</td></tr>
+   <tr><td>Mehrere Spieler an einer Tastatur</td><td>Bis zu 4 Spieler: drei Tastatur-Layouts und Gamepads, dazu Touch für einen Spieler.</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band" id="helden"><div class="wrap">
+ <h2>Die Helden: sechs Arten von Programmierern</h2>
+ <p>Jede Figur hat eigene Werte, fünf Spezialangriffe und einen Verzweiflungsmodus unter 33 % Leben. Gemeinsam ergänzen sie sich: Tank, Flitzerin, Heiler, Fernkampf, Konter und Assassine.</p>
+ <div class="grid" id="heroes"></div>
+</div></section>
+
+<section class="band alt" id="fusion"><div class="wrap">
+ <h2>Fusion: zwei Helden, eine Figur</h2>
+ <p>Haben zwei Spieler am Ende einer Stage beide weniger als 30 % Leben, verschmelzen ihre Helden für die nächste Stage. Drei feste Paare können das sogar mitten im Kampf: Sind beide unter 25 % Leben, laufen sie aufeinander zu und werden sofort eins. Ein Spieler steuert die Fusion (bei Touch immer der Touch-Spieler), der andere sieht im HUD, mit wem er fusioniert ist. Die Fusion hat die besten Werte beider Helden, deren Specials mit 25 % mehr Schaden und je nach Paar eigene Fähigkeiten. In der Stage danach sind beide wieder getrennt.</p>
+ <div class="grid" id="fusions"></div>
+</div></section>
+
+<section class="band" id="gegner"><div class="wrap">
+ <h2>Die KI-Gegner: alles, was eure Jobs ersetzen will</h2>
+ <p>Jede Abteilung hat ihre KI. Die Gegner sind gelenkige Roboter mit Bildschirm-, Kuppel- oder Sprechblasenköpfen, jeder mit eigenem Verhalten.</p>
+ <div class="grid" id="villains"></div>
+</div></section>
+
+<section class="band alt" id="erzfeinde"><div class="wrap">
+ <h2>Erzfeinde: eine KI pro Held</h2>
+ <p>Jeder Held hat eine KI, die genau seinen Job übernehmen soll. Sie greift bevorzugt ihr Original an und holt Nachschub, bis sie fällt. Wer seinen Erzfeind selbst besiegt, bekommt das volle HP-Limit zurück.</p>
+ <div class="grid" id="nemeses"></div>
+</div></section>
+
+<section class="band" id="bosse"><div class="wrap">
+ <h2>Bosse</h2>
+ <p>Bosse werden mit jedem zusätzlichen Spieler stärker, fallen nicht so leicht um und haben eigene Spezialangriffe mit Abklingzeit. Dazu kommen drei Menschen, die befreit werden wollen.</p>
+ <div class="grid" id="bosses"></div>
+ <h3 style="margin-top:28px">Gefangene Menschen</h3>
+ <div class="grid" id="humans"></div>
+</div></section>
+
+<section class="band" id="sprites"><div class="wrap">
+ <h2>Spritesheets</h2>
+ <p>Jede Figur hat ein Spritesheet mit 21 Animationen und 54 Frames: Stehen, Laufen, Rennen, drei Combo-Schläge, Sprung und Sprungtritt, Block, Treffer, Umfallen, Liegen, Aufstehen, Wurf, Spezialangriffe und Jubel. Die Sheets werden aus dem Figuren-Rig erzeugt. Im Spiel laufen genau diese festen Frames, werden aber live gezeichnet, damit sie auf jedem Bildschirm scharf bleiben.</p>
+ <div class="scroll" id="sprPick" role="tablist" aria-label="Figur wählen" style="display:flex;gap:8px;padding-bottom:8px"></div>
+ <div class="card" style="margin-top:10px"><div class="scroll" style="max-height:70vh;overflow:auto"><canvas id="sheet" style="height:auto;width:auto;max-width:none;background:#efe8d4" aria-label="Spritesheet der gewählten Figur"></canvas></div></div>
+</div></section>
+
+<section class="band alt" id="stages"><div class="wrap">
+ <h2>Stages</h2>
+ <div class="stages" id="stagelist"></div>
+</div></section>
+
+<section class="band alt" id="modi"><div class="wrap">
+ <h2>Spielmodi</h2>
+ <p>Das Titelmenü bietet alle Modi. Im Hintergrund läuft eine Demo, in der zehn KI-gesteuerte Figuren gegeneinander kämpfen, fünf Helden gegen fünf KIs.</p>
+ <div class="grid">
+  <article class="card"><h3>Story-Woche</h3><p>Montag bis Freitag im Koop für 1–4 Spieler, mit Erzfeinden, Gefangenen, Überläufern und Fusion. Mitspieler steigen jederzeit mit Angriff ein.</p></article>
+  <article class="card"><h3>Versus</h3><p>Bis zu acht Figuren: Spieler plus CPU-Gegner, jeder gegen jeden oder 2–4 Teams, sechs Arenen. Die CPU-Helden nutzen ihre Specials selbst.</p></article>
+  <article class="card"><h3>Überstunden</h3><p>Endlose KI-Wellen im nächtlichen Büro. Jede Welle bringt neue KI-Typen, jede fünfte einen Erzfeind, jede zehnte einen Boss. Zwischen den Wellen gibt es eine Kaffeepause. Der Rekord wird auf dem Gerät gespeichert.</p></article>
+  <article class="card"><h3>Bewerbungsrunde</h3><p>Turnier mit 4 oder 8 Bewerbern im K.-o.-System, 1 gegen 1, vom Telefoninterview bis zum Vorstandsgespräch. Reine CPU-Gespräche kann man ansehen oder simulieren. Wer gewinnt, wird eingestellt.</p></article>
+  <article class="card"><h3>Abteilung gegen KI</h3><p>Eure Abteilung (Spieler und CPU-Helden) gegen eine KI-Armee mit je 12, 24 oder 40 Figuren. Auf dem Feld stehen nur einige, der Rest kommt als Reserve nach. Wessen Reserve zuerst leer ist, verliert.</p></article>
+  <article class="card"><h3>Training</h3><p>F6 MP unendlich, F7 alle heilen, F8 Item-Regen, F9 Items löschen, T stellt einen Test-Dummy auf. Auf dem Handy gibt es dafür Knöpfe.</p></article>
+  <article class="card"><h3>Replay</h3><p>Jede Runde wird mit fester Zufallssaat und den Eingaben aller Spieler pro Frame aufgezeichnet. Im Menü lässt sich die letzte Runde Bild für Bild genau so noch einmal abspielen.</p></article>
+  <article class="card"><h3>Freischalten</h3><p>CRUNCH! nach dem ersten Durchspielen. Nach einem Sieg auf Principal oder CRUNCH! gibt es im Menü den Schalter „KIs spielbar“: zehn KIs (sechs Erzfeinde und vier Bosse) erscheinen dann in jeder Figurenauswahl.</p></article>
+ </div>
+</div></section>
+
+<section class="band" id="items"><div class="wrap">
+ <h2>Items</h2>
+ <p>Mit Angriff aufheben, wenn man darüber steht. Essen und Getränke wirken sofort. Waffen verstärken Schläge, bis sie kaputtgehen. Schwere Dinge wirft man mit Angriff, leichte im Rennen oder aus dem Sprung. Der Ausweis fliegt als Bumerang zurück, der Umzugskarton bremst den Träger.</p>
+ <div class="grid" id="itemlist"></div>
+</div></section>
+
+<section class="band alt" id="steuerung"><div class="wrap">
+ <h2>Steuerung für bis zu 4 Spieler</h2>
+ <p>Im Titelmenü wählt man mit ↑/↓ einen Modus und startet ihn mit Angriff oder Enter (oder tippt ihn an). Im Team-Bildschirm tritt jeder mit seiner Angriffstaste bei, wählt mit links und rechts eine Figur und bestätigt mit Angriff. Bei Versus, Turnier, Armeeschlacht und Training folgt ein Einstellungs-Bildschirm.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Gerät</th><th>Bewegen</th><th>Angriff</th><th>Sprung</th><th>Block</th><th>Spezial</th></tr></thead>
+  <tbody>
+   <tr><td>Tastatur 1</td><td>W A S D</td><td>F</td><td>G</td><td>H</td><td>R</td></tr>
+   <tr><td>Tastatur 2</td><td>Pfeiltasten</td><td>,</td><td>.</td><td>-</td><td>Shift rechts</td></tr>
+   <tr><td>Ziffernblock</td><td>8 4 5 6</td><td>0</td><td>Komma</td><td>Enter</td><td>+</td></tr>
+   <tr><td>Gamepad</td><td>Stick oder Steuerkreuz</td><td>X / RB</td><td>A</td><td>B / LB</td><td>Y / Trigger</td></tr>
+   <tr><td>Touch</td><td>Joystick links</td><td>A</td><td>J</td><td>D</td><td>★</td></tr>
+  </tbody></table></div>
+ <p class="note">Spezialtaste: ohne Richtung der erste, mit ↑ der zweite, mit ↓ der dritte, mit ← oder → der vierte und mit gehaltenem Block der fünfte Spezialangriff. Auf der Tastatur geht der vierte auch als Block, Seite, Sprung. Pause mit Esc, P, Start oder dem Pausenknopf. M schaltet die Musik. <b>B ist die Boss-Taste</b>: Sie pausiert sofort, schaltet den Ton stumm und zeigt ein bildschirmfüllendes Terminal, in dem ein git-Workflow durchläuft (fetch, rebase, log, Tests, push). Nochmal B, ein Tipp aufs Terminal oder Select am Gamepad holt das Spiel zurück. Auf Touch-Geräten gibt es oben rechts einen kleinen B-Knopf.</p>
+ <div class="pads">
+  <div class="card"><h3>Handy</h3><canvas id="padPhone" aria-label="Handy im Querformat mit Steuerung"></canvas><p>Touch ist für einen Spieler gedacht. Im Querformat liegt die Steuerung über dem Spiel, im Hochformat sitzt das Spielfeld oben und die Steuerung darunter. Mitspieler kommen per Bluetooth-Gamepad oder Tastatur dazu, auch mitten im Spiel mit einem Druck auf Angriff.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="technik"><div class="wrap">
+ <h2>Technik</h2>
+ <p>Eine einzige HTML-Datei mit Canvas und ohne Bilddateien. Die Figuren folgen in Proportionen und Zeichenstil dem Genre: schlank, lange Beine, etwa 4,5 Köpfe groß, klare Umrisse. Alle Figuren sind ein gemeinsames Gelenk-Rig (Kopf, Rumpf, Arme, Beine), das pro Zustand eine Pose berechnet und mit Kleidung, Frisur und Accessoires bemalt wird. Hintergründe entstehen aus wiederholten Formen mit Parallax. Sound und Musik werden live mit Web Audio synthetisiert. Die Logik läuft mit festen 60 Schritten pro Sekunde, die Darstellung skaliert auf jede Bildschirmgröße.</p>
+ <p>Replays sind deterministisch: Während der Spiellogik läuft ein eigener Zufallsgenerator mit fester Saat, und pro Frame werden nur die Tasten aller Spieler gespeichert. Rekorde und Freischaltungen liegen im lokalen Speicher des Browsers.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">AI-Wars · Konzept und Spiel sind ein eigenes Werk. Inspiriert von Little Fighter 2 von Marti Wong und Starsky Wong (2000) und der Little-Fighter-Community. Danke!</div></footer>
+<script>
+{
+/*CORE*/
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const keys = ['Block → Angriff', 'Block ↑ Angriff', 'Block ↓ Angriff', 'Block → Sprung', 'Block ↑ Sprung'];
+const KIND = { proj: 'Geschoss', upper: 'Aufwärtshaken', area: 'Flächenangriff', dash: 'Sturmangriff', slam: 'Sprung-Stampfer', heal: 'heilt das ganze Team', beam: 'Strahl', rain: 'Regen von oben', shield: 'Konter-Schild, reflektiert Geschosse', wall: 'Feuerwand', summon: 'ruft Verstärkung', trycatch: 'fängt 5 s lang jeden Treffer ab', fork: 'Klon kämpft 10 s mit', gust: 'Windstoß, nicht blockbar, wirft Geschosse zurück', leakpool: 'Lache am Boden', breakpoint: 'Gegner 5 s in Zeitlupe', duck: 'Ente läuft zum Gegner und verwirrt ihn', convert: 'holt einen Gegner 8 s ins Team', ssh: 'teleportiert hinter den nächsten Gegner', whirl: 'Wirbel, zieht Gegner mit', oncall: 'teleportiert zum schwächsten Mitspieler und heilt', wave: 'Welle, hebt Gegner an', mutate: 'verwandelt sich kurz in einen Gegnertyp', stealth: 'unsichtbar, nächster Treffer kritisch', mirrors: 'Spiegelbilder', mirrorsp: 'kopiert den letzten Helden-Special', singularity: 'Singularität: Bildschirmblitz und Sog', aiheal: 'heilt KIs in der Nähe' };
+const pd = s => (KIND[s.k] || s.k) + (s.burn ? ', Feuer: brennt' : '') + (s.shock ? ', Strom: betäubt' : '') + (s.freeze ? ', Eis: friert ein' : '') + (s.virus ? ', Virus: steckt an' : '') + (s.slow ? ', Memory Leak: verlangsamt' : '') + (s.lag ? ', Lag: ruckelt zurück' : '') + (s.wind ? ', Cloud-Wind' : '') + (s.homing ? ', zielsuchend' : '') + (s.count > 1 ? ', ' + s.count + '×' : '') + (s.dmg ? ' · ' + s.dmg + ' Schaden' : '') + (s.heal ? ' · +' + s.heal + ' HP' : '');
+const hid = id => HEROES.find(h => h.id === id);
+const FUS = FUSION_PAIRS.map(P => fuseDef(hid(P.a), hid(P.b)));
+document.getElementById('fusions').innerHTML = FUS.map((f, i) => `<article class="card"><canvas data-fuse="${i}"></canvas><h3>${esc(f.name)}</h3><div class="job">${esc(f.fusion[0].name)} + ${esc(f.fusion[1].name)} · ${esc(f.role)}</div><p>${esc(FUSION_PAIRS[i].d)} · ${f.hp} HP · ${f.mp} MP · Fusion auch mitten im Kampf</p><ul class="sp">${f.sp.map((s, k) => `<li><kbd>${keys[k]}</kbd><span><b>${esc(s.n)}</b> · ${s.mp} MP</span></li>`).join('')}</ul></article>`).join('');
+document.getElementById('heroes').innerHTML = HEROES.map((h, i) => `<article class="card"><canvas data-hero="${i}"></canvas><h3>${esc(h.name)}</h3><div class="job">${esc(h.job)} · ${esc(h.role)}</div><p>${esc(h.bio)}</p><p class="quote">„${esc(h.quote)}“</p>
+<div class="stats">${[['HP', h.hp, 600], ['Tempo', h.spd, 4.5], ['Kraft', h.pow, 1.3], ['MP-Reg.', h.mpReg, 0.7]].map(([n, v, m]) => `<span>${n}</span><i><b style="width:${Math.round(v / m * 100)}%"></b></i>`).join('')}</div>
+<ul class="sp">${h.sp.map((s, k) => `<li><kbd>${keys[k]}</kbd><span><b>${esc(s.n)}</b> · ${s.mp} MP<br><span class="note">${esc(pd(s))}</span></span></li>`).join('')}</ul>${h.desp ? `<p class="note"><b>Verzweiflung: ${esc(h.desp.n)}</b> · ${esc(h.desp.d)}</p>` : ''}</article>`).join('');
+const basic = ['chatbot', 'leadbot', 'recruiter', 'planner', 'filter', 'crawler', 'hallu', 'recommender', 'imagegen', 'brute', 'deepfake'], nems = Object.keys(VILLAINS).filter(k => VILLAINS[k].nemesis), bosses = ['orakel', 'people', 'cengine', 'multimodal', 'buzz', 'edualc'], humans = ['werkstudent', 'admin', 'synergie'];
+const AIT = { melee: 'Nahkampf, greift zu zweit an', dash: 'rennt an und rammt', ranged: 'hält Abstand und wirft', tank: 'langsam, blockt oft, hält viel aus', archer: 'schießt aus der Ferne und sammelt Items ein', hallu: 'Geschosse verwirren, Kick auf kurze Distanz', healer: 'heilt andere KIs', summoner: 'ruft Verstärkung', brute: 'stürmt mit schweren Schlägen', deepfake: 'tarnt sich als einer von euch', boss: 'Spezialangriffe mit Abklingzeit' };
+const vcard = (id, extra) => { const v = VILLAINS[id]; if (!v) return ''; return `<article class="card villain"><canvas data-vil="${id}"></canvas><h3>${esc(v.name)}</h3><div class="job">${esc(v.short)}${v.was ? ' · ersetzt: ' + esc(v.was) : ''} · ${v.hp} HP${v.armor ? ' · Rüstung ' + v.armor : ''}</div><p>${esc(v.desc || '')}</p>${extra ? extra(v) : `<p class="note">Verhalten: ${esc(AIT[v.ai] || v.ai)}</p>`}</article>`; };
+const spl = v => `<ul class="sp">${(v.sp || []).map(s => `<li><b>${esc(s.n)}</b><span class="note">${esc(pd(s))}</span></li>`).join('')}</ul>`;
+document.getElementById('villains').innerHTML = basic.map(id => vcard(id)).join('');
+document.getElementById('nemeses').innerHTML = nems.map(id => vcard(id, v => `<p class="note">Will den Job von ${esc((hid(v.nemesis) || {}).name || '?')}</p>` + spl(v))).join('');
+const BOSSNOTE = { orakel: 'Boss Montag', people: 'Boss Dienstag', cengine: 'Boss Mittwoch, legt bei 33 % die Panzerung ab', multimodal: 'Boss Donnerstag: Bild-Kern und Text-Kern verschmelzen unter 42 %', buzz: 'Zwischenboss Freitag, läuft nach der Niederlage über', edualc: 'Endboss Freitag, spiegelt eure Specials' };
+document.getElementById('bosses').innerHTML = bosses.map(id => vcard(id, v => `<p class="note">${esc(BOSSNOTE[id] || '')}</p>` + spl(v))).join('');
+document.getElementById('humans').innerHTML = humans.map(id => vcard(id, v => `<p class="note">${id === 'synergie' ? 'Der CEO wird selbst durch eine KI ersetzt und kämpft nach der Befreiung mit.' : 'Mit Angriff befreien, kämpft danach im Team und folgt Befehlen.'}</p>`)).join('');
+document.getElementById('acts').innerHTML = STAGES.map((st, i) => `<div class="act"><h3>Akt ${i + 1} · ${esc(st.title.split(',')[0])}</h3><p>${esc(st.story.join(' '))}</p></div>`).join('');
+document.getElementById('stagelist').innerHTML = STAGES.map((s, i) => `<article class="card stage"><canvas data-stage="${i}" aria-label="Hintergrund ${esc(s.sub)}"></canvas><h3>Stage ${i + 1}: ${esc(s.title)} · ${esc(s.sub)}</h3><p>${esc(s.story.join(' '))}</p><p class="note">Abschnitte: ${s.waves.map(w => w.boss === 'mm' ? 'Boss Bild-Kern + Text-Kern' : w.boss ? 'Boss ' + VILLAINS[w.boss].name : w.nemesis ? 'Erzfeind ' + w.nemesis.map(n => VILLAINS[n].name).join(' + ') : (w.e || []).map(e => VILLAINS[e].short).join(', ') + (w.captive ? ', Gefangener ' + VILLAINS[w.captive].name : '')).join(' · ')}</p></article>`).join('');
+document.getElementById('itemlist').innerHTML = Object.entries(ITEMS).map(([k, it]) => `<article class="card"><canvas data-item="${k}"></canvas><h3>${esc(it.n)}</h3><p>${esc(it.desc)}${it.dmg ? ' · ' + it.dmg + ' Schaden' : ''}</p></article>`).join('');
+
+function fit(cv) { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return [c, r.width, r.height]; }
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t = 0;
+const poses = ['idle', 'atk1', 'cast', 'victory'];
+function drawAll() {
+  for (const cv of document.querySelectorAll('canvas[data-hero],canvas[data-vil]')) {
+    const [c, w, h] = fit(cv), d = cv.dataset.hero !== undefined ? HEROES[+cv.dataset.hero] : VILLAINS[cv.dataset.vil];
+    const s = Math.min((h - 34) / 112, w / 100) / (d.scale || 1) * (d.scale ? 1.08 : 1), st = poses[Math.floor(t / 90) % 4];
+    c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(w / 2, h - 16, 34 * s, 7 * s, 0, 0, 7); c.fill();
+    drawRig(c, d, poseFor(st, t % 90 < 30 ? t % 90 : 12, t), w / 2, h - 16, cv.dataset.vil ? -1 : 1, s * (d.scale || 1), {});
+  }
+  for (const cv of document.querySelectorAll('canvas[data-fuse]')) {
+    const [c, w, h] = fit(cv), F = FUS[+cv.dataset.fuse], s = Math.min((h - 34) / 125, w / 100), gy = h - 16, st = poses[Math.floor(t / 90) % 4];
+    F.fusion.forEach((d, k) => { c.globalAlpha = 0.45; drawRig(c, d, poseFor('idle', t + k * 20, t), w / 2 + (k ? 1 : -1) * w * 0.33, gy, k ? -1 : 1, s * 0.62, {}); c.globalAlpha = 1; });
+    const g = c.createRadialGradient(w / 2, gy - 60 * s, 4, w / 2, gy - 60 * s, 80 * s); g.addColorStop(0, 'rgba(253,224,71,.55)'); g.addColorStop(1, 'rgba(253,224,71,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(w / 2, gy, 36 * s, 7 * s, 0, 0, 7); c.fill();
+    drawRig(c, F, poseFor(st, t % 90 < 30 ? t % 90 : 12, t), w / 2, gy, 1, s * F.scale, {});
+  }
+  for (const cv of document.querySelectorAll('canvas[data-item]')) { const [c, w, h] = fit(cv); drawItem(c, cv.dataset.item, w / 2, h / 2 + 30, Math.sin(t * 0.05) * 0.1, 3); }
+  const L = document.getElementById('lineup'); { const [c, w, h] = fit(L); const s = Math.min(1.6, h / 140), gy = h - 14, gap = Math.min(80 * s, w / 13);
+    HEROES.forEach((d, i) => drawRig(c, d, poseFor(['idle', 'block', 'idle', 'cast', 'idle', 'atk1'][i], (t + i * 17) % 60, t), w / 2 - 40 - (5 - i) * gap - gap / 2, gy - (i % 2) * 8, 1, s, {}));
+    ['chatbot', 'leadbot', 'recruiter', 'planner', 'filter', 'edualc'].forEach((id, i) => { const d = VILLAINS[id]; drawRig(c, d, poseFor(i === 5 ? 'victory' : 'idle', t + i * 11, t), w / 2 + 40 + i * gap + gap / 2, gy - (i % 2) * 8, -1, s * (d.scale ? 1.1 : 1), {}); });
+    c.font = `${Math.round(48 * s)}px Bangers, Impact`; c.textAlign = 'center'; c.lineWidth = 6; c.strokeStyle = '#17151f'; c.strokeText('VS', w / 2, gy - 60 * s); c.fillStyle = '#ff4655'; c.fillText('VS', w / 2, gy - 60 * s); }
+  if (!reduce) t++;
+}
+function drawStatic() {
+  for (const cv of document.querySelectorAll('canvas[data-stage]')) { const [c, w] = fit(cv); c.save(); c.scale(w / W, w / W); drawBG(c, STAGES[+cv.dataset.stage].bg, 400, 0); c.restore(); }
+  const pads = (cv, n, phone) => { const [c, w, h] = fit(cv); const dw = phone ? Math.min(w - 20, (h - 20) * 2.1) : Math.min(w - 20, (h - 20) * 1.43), dh = phone ? dw / 2.1 : dw / 1.43, x0 = (w - dw) / 2, y0 = (h - dh) / 2;
+    c.fillStyle = '#17151f'; c.beginPath(); c.roundRect(x0 - 6, y0 - 6, dw + 12, dh + 12, 14); c.fill();
+    c.save(); c.beginPath(); c.rect(x0, y0, dw, dh); c.clip(); c.translate(x0, y0); const sc = dw / W; c.scale(sc, sc * (dh / dw) / (H / W)); drawBG(c, 0, 0, 0); c.restore();
+    for (let i = 0; i < n; i++) { const zw = n > 1 ? dw / 2 : dw, zh = n > 2 ? dh / 2 : dh, zx = x0 + (i % 2) * (n > 1 ? zw : 0), zy = y0 + (n > 2 && i < 2 ? zh : 0), col = PCOL[i], r = Math.min(zw * 0.09, zh * 0.13);
+      c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([5, 4]); c.strokeRect(zx + 2, zy + 2, zw - 4, zh - 4); c.setLineDash([]);
+      c.globalAlpha = .8; c.fillStyle = col; c.beginPath(); c.arc(zx + r * 2.3, zy + zh - r * 2.3, r * 1.5, 0, 7); c.fill();
+      const bx = zx + zw - r * 3, by = zy + zh - r * 2.7; [[-0.9, 1], [1.5, 0.5], [0.5, -1.4], [-1.6, -0.9]].forEach(([a, b]) => { c.beginPath(); c.arc(bx + a * r, by + b * r, r * 0.9, 0, 7); c.fill(); });
+      c.globalAlpha = 1; c.fillStyle = '#fff'; c.font = `700 ${Math.max(11, r)}px Rubik`; c.fillText('P' + (i + 1), zx + 8, zy + 18); }
+  };
+  pads(document.getElementById('padPhone'), 1, true);
+}
+const ALL = [...HEROES, ...[...basic, ...nems, ...bosses, ...humans].map(k => VILLAINS[k]).filter(Boolean)];
+const LBL = { idle: 'Stehen', hold: 'Halten', walk: 'Laufen', run: 'Rennen', jump: 'Sprung', jatk: 'Sprungtritt', atk1: 'Schlag 1', atk2: 'Schlag 2', atk3: 'Tritt', swing: 'Waffe', throw: 'Wurf', cast: 'Spezial', dash: 'Ramme', block: 'Block', hurt: 'Treffer', fall: 'Fallen', down: 'Liegen', rise: 'Aufstehen', upper: 'Uppercut', victory: 'Jubel', frozen: 'Gefroren' };
+let selSheet = 0;
+function drawSheet() {
+  const d = ALL[selSheet], S = sheetFor(d), z = 1, lw = 110, cv = document.getElementById('sheet');
+  cv.width = lw + S.cw * 6 * z; cv.height = S.ch * ANIMS.length * z; cv.style.width = cv.width + 'px';
+  const c = cv.getContext('2d'); c.fillStyle = '#efe8d4'; c.fillRect(0, 0, cv.width, cv.height);
+  ANIMS.forEach(([n, cnt], r) => { c.fillStyle = r % 2 ? '#e6dcc2' : '#efe8d4'; c.fillRect(0, r * S.ch * z, cv.width, S.ch * z); c.fillStyle = '#17151f'; c.font = '600 14px Rubik, sans-serif'; c.fillText(LBL[n] + ' · ' + cnt, 10, r * S.ch * z + S.ch * z / 2 + 5); });
+  c.drawImage(S.cvs, 0, 0, S.cw * 6, S.ch * ANIMS.length, lw, 0, S.cw * 6 * z, S.ch * ANIMS.length * z);
+}
+document.getElementById('sprPick').innerHTML = ALL.map((d, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="${i === 0}" style="flex:none;min-height:44px;padding:8px 14px;border:2px solid #17151f;border-radius:999px;font:600 15px Rubik,sans-serif;background:${i === 0 ? '#17151f' : '#fff'};color:${i === 0 ? '#fff' : '#17151f'};cursor:pointer">${esc(d.name)}</button>`).join('');
+document.getElementById('sprPick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; selSheet = +b.dataset.i; for (const x of document.querySelectorAll('#sprPick button')) { const on = x === b; x.style.background = on ? '#17151f' : '#fff'; x.style.color = on ? '#fff' : '#17151f'; x.setAttribute('aria-selected', on); } drawSheet(); });
+let last = 0;
+function loop(ts) { requestAnimationFrame(loop); if (ts - last < 33) return; last = ts; drawAll(); }
+const go = () => { for (const k in SHEETS) delete SHEETS[k]; drawSheet(); drawStatic(); requestAnimationFrame(loop); };
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(go);
+const ro = new ResizeObserver(() => drawStatic()); ro.observe(document.body);
+}
+</script>
+</body>
+</html>
