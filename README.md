@@ -121,14 +121,16 @@ Im Titelmenü wählt man mit ↑/↓ einen Modus und startet mit Angriff oder En
 
 | Gerät | Bewegen | Angriff | Sprung | Block | Spezial |
 |---|---|---|---|---|---|
-| Tastatur 1 | W A S D | F | G | H | R |
+| Tastatur 1 | W A S D (allein auch Pfeiltasten) | F oder J | G, K oder Leertaste | H oder L | R oder I |
 | Tastatur 2 | Pfeiltasten | , | . | - | Shift rechts |
-| Ziffernblock | 8 4 5 6 | 0 | Komma | Enter | + |
+| Ziffernblock | 8 4 5 6 (auch 2 für unten) | 0 | Komma | Enter | + |
 | Gamepad | Stick oder Steuerkreuz | X / RB | A | B / LB | Y / Trigger |
 | Touch | Joystick links | A | J | D | ★ |
 
 - **Spezialangriffe:** Block, dann Richtung, dann Angriff oder Sprung (Block → Angriff, Block ↑ Angriff, Block ↓ Angriff, Block → Sprung, Block ↑ Sprung). Mit der Spezialtaste geht es schneller: ohne Richtung der erste, mit ↑ der zweite, mit ↓ der dritte, mit ← oder → der vierte und mit gehaltenem Block der fünfte.
-- **Pause:** Esc, P, Start oder der Pausenknopf. **M** schaltet die Musik.
+- **Rennen:** Richtung zweimal tippen oder den Stick ganz durchdrücken.
+- **Eingabepuffer:** Angriff und Sprung dürfen einen Tick zu früh kommen (beim Aufstehen, Landen oder am Ende eines Angriffs) und werden trotzdem ausgeführt.
+- **Pause:** Esc, P, Start oder der Pausenknopf. Die Pause zeigt alle Tasten der Mitspieler und die Bewegungen. Zum Titel geht es nur, wenn man Block eine Sekunde hält. **M** schaltet die Musik.
 - **B ist die Boss-Taste:** Sie pausiert sofort, schaltet den Ton stumm und zeigt ein bildschirmfüllendes Terminal mit einem git-Workflow. Nochmal B holt das Spiel zurück.
 - **Handy:** Touch ist für einen Spieler gedacht. Weitere Spieler kommen per Bluetooth-Gamepad oder Tastatur dazu, auch mitten im Spiel.
 
